@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Countdown Button</title>
+  <style>
+    button{
+      padding: 12px 25px;
+      font-size: 18px;
+      background: blue;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<button id="countBtn">Click Me</button>
+
+<script>
+  const button = document.getElementById("countBtn");
+
+  button.addEventListener("click", function () {
+
+    let timeLeft = 10;
+
+    button.disabled = true;
+
+    button.innerText = "Wait " + timeLeft + "s";
+
+    const timer = setInterval(() => {
+
+      timeLeft--;
+
+      button.innerText = "Wait " + timeLeft + "s";
+
+      if (timeLeft <= 0) {
+
+        clearInterval(timer);
+
+        button.disabled = false;
+
+        button.innerText = "Click Me Again";
+      }
+
+    }, 1000);
+
+  });
+</script>
+
+</body>
+</html>
